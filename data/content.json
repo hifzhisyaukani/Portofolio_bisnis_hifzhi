@@ -1,0 +1,287 @@
+{
+  "profile": {
+    "name": "Mochammad Hifzhi Syaukani",
+    "role": "Pengembangan Perangkat Lunak & Gim",
+    "location": "Bogor, Jawa Barat",
+    "status": "Pelajar SMK Wikrama Bogor",
+    "headline": "Membangun solusi digital yang rapi, fungsional, dan berdampak.",
+    "bio": "Saya adalah individu yang berfokus pada bidang pengembangan perangkat lunak dan gim dengan pengalaman dalam pemrograman, pembuatan website, serta pengelolaan proyek berbasis teknologi. Memiliki komitmen tinggi terhadap logika, kreativitas, dan ketelitian dalam menulis kode, serta terbiasa bekerja secara mandiri maupun berkolaborasi dalam tim pengembang untuk mencapai hasil yang optimal.",
+    "email": "hifzhisyaukani@gmail.com",
+    "whatsapp": "https://wa.me/6280000000000",
+    "github": "https://github.com/",
+    "linkedin": "https://www.linkedin.com/",
+    "instagram": "https://www.instagram.com/",
+    "heroImage": "/assets/images/foto Hifzhi.jpeg",
+    "aboutImage": "/assets/images/foto formal.jpg",
+    "cvUrl": "#"
+  },
+  "skills": [
+    {
+      "name": "HTML & CSS",
+      "level": 90,
+      "color": "#F2C46D"
+    },
+    {
+      "name": "JavaScript",
+      "level": 75,
+      "color": "#7DD3C7"
+    },
+    {
+      "name": "PHP",
+      "level": 90,
+      "color": "#8FB3FF"
+    },
+    {
+      "name": "Bootstrap",
+      "level": 80,
+      "color": "#C4A7FF"
+    },
+    {
+      "name": "Excel & Word",
+      "level": 80,
+      "color": "#F7A6A1"
+    }
+  ],
+  "softSkills": [
+    "Komunikasi",
+    "Kerja Sama Tim",
+    "Problem Solving",
+    "Manajemen Waktu",
+    "Teliti",
+    "Public Speaking"
+  ],
+  "mainSkills": [
+    "Pengembangan Website",
+    "Pemrograman Dasar",
+    "Database Management"
+  ],
+  "projects": [
+    {
+      "id": "p1",
+      "title": "Sistem Ojek Online",
+      "description": "Aplikasi/konsep sistem ojek online dengan alur pemesanan dan pengelolaan layanan.",
+      "image": "/assets/project/projek Sistem Ojek Online.png",
+      "tags": [
+        "Web",
+        "System"
+      ],
+      "demoUrl": "",
+      "repoUrl": "",
+      "featured": true
+    },
+    {
+      "id": "p2",
+      "title": "ScanGo",
+      "description": "Proyek aplikasi berbasis pemindaian untuk mempermudah proses identifikasi/akses informasi.",
+      "image": "/assets/project/projek ScanGo.png",
+      "tags": [
+        "App",
+        "Utility"
+      ],
+      "demoUrl": "",
+      "repoUrl": "",
+      "featured": true
+    },
+    {
+      "id": "p3",
+      "title": "GAH Books",
+      "description": "Website/katalog buku dengan tampilan yang rapi dan fokus pada kemudahan browsing.",
+      "image": "/assets/project/projek GAH Books.png",
+      "tags": [
+        "Web",
+        "Catalog"
+      ],
+      "demoUrl": "",
+      "repoUrl": "",
+      "featured": true
+    },
+    {
+      "id": "p4",
+      "title": "Portofolio Pribadi",
+      "description": "Website portofolio personal untuk menampilkan profil, proyek, dan sertifikat.",
+      "image": "/assets/project/projek portofolio.png",
+      "tags": [
+        "Web",
+        "Portfolio"
+      ],
+      "demoUrl": "",
+      "repoUrl": "",
+      "featured": false
+    },
+    {
+      "id": "p5",
+      "title": "UI/UX HewanKu",
+      "description": "Perancangan UI/UX aplikasi HewanKu dengan fokus pada alur pengguna yang jelas.",
+      "image": "/assets/project/project UI UX HewanKu.png",
+      "tags": [
+        "UI/UX",
+        "Design"
+      ],
+      "demoUrl": "",
+      "repoUrl": "",
+      "featured": false
+    },
+    {
+      "id": "p6",
+      "title": "Koperasi Wikrama (KW)",
+      "description": "Proyek sistem/website untuk kebutuhan koperasi dengan pengelolaan data yang terstruktur.",
+      "image": "/assets/project/project Kw(Koperasi Wikrama).png",
+      "tags": [
+        "Web",
+        "System"
+      ],
+      "demoUrl": "",
+      "repoUrl": "",
+      "featured": false
+    },
+    {
+      "id": "p7",
+      "title": "HistoriA (Sejarah)",
+      "description": "Media pembelajaran sejarah dengan penyajian konten yang informatif dan menarik.",
+      "image": "/assets/project/project historiA Sejarah.png",
+      "tags": [
+        "Web",
+        "Education"
+      ],
+      "demoUrl": "",
+      "repoUrl": "",
+      "featured": false
+    }
+  ],
+  "certificates": [
+    {
+      "id": "c_1798086217503",
+      "title": "dsa",
+      "issuer": "asdf",
+      "category": "General",
+      "image": "/uploads/certificate/1798086228877-21_20261101_101209_0020.png",
+      "date": ""
+    },
+    {
+      "id": "c1",
+      "title": "Belajar Dasar Pemrograman Web",
+      "issuer": "Dicoding / DBS",
+      "category": "Web",
+      "image": "/assets/sertivicate/DBS X Dicoding/Belajar dasar pemoggraman web.png"
+    },
+    {
+      "id": "c2",
+      "title": "Belajar Dasar Pemrograman JavaScript",
+      "issuer": "Dicoding",
+      "category": "Programming",
+      "image": "/assets/sertivicate/dicoding/Belajar dasar pemoggraman javascript.png"
+    },
+    {
+      "id": "c3",
+      "title": "Belajar Dasar AI",
+      "issuer": "Dicoding",
+      "category": "AI",
+      "image": "/assets/sertivicate/dicoding/Belajar dasar AI.png"
+    },
+    {
+      "id": "c4",
+      "title": "Belajar Dasar Cloud dan Gen AI di AWS",
+      "issuer": "Dicoding",
+      "category": "Cloud",
+      "image": "/assets/sertivicate/dicoding/belajar dasar cloud dan gen AI di aws.png"
+    },
+    {
+      "id": "c5",
+      "title": "Belajar Dasar Manajemen Proyek",
+      "issuer": "Dicoding",
+      "category": "Management",
+      "image": "/assets/sertivicate/dicoding/Belajar dasar manajemen proyek.png"
+    },
+    {
+      "id": "c6",
+      "title": "Introduction to Financial Literacy",
+      "issuer": "Dicoding / DBS",
+      "category": "Finance",
+      "image": "/assets/sertivicate/DBS X Dicoding/introduction to financial literacy.png"
+    },
+    {
+      "id": "c7",
+      "title": "Introduction to Software Engineering",
+      "issuer": "RevoU",
+      "category": "Programming",
+      "image": "/assets/sertivicate/Revou/revou intro to software enginerring.png"
+    },
+    {
+      "id": "c8",
+      "title": "UI/UX Design",
+      "issuer": "MySkill",
+      "category": "UI/UX",
+      "image": "/assets/sertivicate/Myskill/UI UX design.png"
+    },
+    {
+      "id": "c9",
+      "title": "K3 (Keselamatan dan Kesehatan Kerja)",
+      "issuer": "K3",
+      "category": "General",
+      "image": "/assets/sertivicate/K3/K3.png"
+    },
+    {
+      "id": "c10",
+      "title": "Sertifikat LDKM",
+      "issuer": "LDKM",
+      "category": "Leadership",
+      "image": "/assets/sertivicate/LDKM/72.png"
+    },
+    {
+      "id": "c11",
+      "title": "Pertamuda",
+      "issuer": "Pertamuda",
+      "category": "General",
+      "image": "/assets/sertivicate/Pertamuda/pertamuda.png"
+    },
+    {
+      "id": "c12",
+      "title": "English Discovery",
+      "issuer": "English Discovery",
+      "category": "Language",
+      "image": "/assets/sertivicate/inggris/english descovery.png"
+    },
+    {
+      "id": "c13",
+      "title": "AI Engineer for Millennial (Micro Skill)",
+      "issuer": "Digitalent",
+      "category": "AI",
+      "image": "/assets/sertivicate/Digitalent/E-Sertificate AI Enggineer For Milenial Micro Skill.png"
+    },
+    {
+      "id": "c14",
+      "title": "Generative AI untuk Pendidikan",
+      "issuer": "Digitalent",
+      "category": "AI",
+      "image": "/assets/sertivicate/Digitalent/E-Sertificate Generative AI untuk Pendidikan.png"
+    },
+    {
+      "id": "c15",
+      "title": "Ethical Hacker For Dummies",
+      "issuer": "Digitalent",
+      "category": "Security",
+      "image": "/assets/sertivicate/Digitalent/E-Sertificate Ethical Hacker For Dummies.png"
+    },
+    {
+      "id": "c16",
+      "title": "Introduction to Cloud Computing",
+      "issuer": "Digitalent",
+      "category": "Cloud",
+      "image": "/assets/sertivicate/Digitalent/E-Sertificate Introduction To Cloud Computing.png"
+    },
+    {
+      "id": "c17",
+      "title": "Pengenalan Data Science",
+      "issuer": "Digitalent",
+      "category": "AI",
+      "image": "/assets/sertivicate/Digitalent/E-Sertificate Pengenalan Data Science dan Pemanfaatannya di Berbagai Sektor.png"
+    },
+    {
+      "id": "c18",
+      "title": "Seni Public Speaking untuk Pemimpin Muda Berkarakter",
+      "issuer": "Digitalent",
+      "category": "Leadership",
+      "image": "/assets/sertivicate/Digitalent/E-Sertificate Seni Public Speaking Untuk Pemimpin Muda Berkarakter Download.png"
+    }
+  ]
+}
