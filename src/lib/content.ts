@@ -17,12 +17,24 @@ export class StorageConfigError extends Error {
 }
 
 function getKvConfig(): { url: string; token: string } | null {
-  const url =
+  let url =
     process.env.KV_REST_API_URL?.trim() ||
-    process.env.UPSTASH_REDIS_REST_URL?.trim();
-  const token =
+    process.env.UPSTASH_REDIS_REST_URL?.trim() ||
+    process.env.PORTFOLIO_DB_KV_REST_API_URL?.trim();
+  let token =
     process.env.KV_REST_API_TOKEN?.trim() ||
-    process.env.UPSTASH_REDIS_REST_TOKEN?.trim();
+    process.env.UPSTASH_REDIS_REST_TOKEN?.trim() ||
+    process.env.PORTFOLIO_DB_KV_REST_API_TOKEN?.trim();
+
+  // Otomatis deteksi prefix custom dari Vercel Storage (mis. <NAMA>_KV_REST_API_URL)
+  if (!url || !token) {
+    for (const [k, v] of Object.entries(process.env)) {
+      if (!v) continue;
+      if (!url && k.endsWith("_KV_REST_API_URL")) url = v.trim();
+      if (!token && k.endsWith("_KV_REST_API_TOKEN")) token = v.trim();
+    }
+  }
+
   if (!url || !token) return null;
   return { url: url.replace(/\/+$/, ""), token };
 }
