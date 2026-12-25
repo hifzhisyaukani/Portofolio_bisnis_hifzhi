@@ -1,5 +1,5 @@
-﻿import Link from "next/link";
-import { Mail } from "lucide-react";
+import Link from "next/link";
+import { Lock, Mail } from "lucide-react";
 
 function GitHubIcon({ size = 18 }: { size?: number }) {
   return (<svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49v-1.72c-2.78.62-3.37-1.37-3.37-1.37-.46-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.85.09-.67.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.27 2.75 1.05A9.36 9.36 0 0 1 12 6.95c.85 0 1.71.12 2.51.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9v2.82c0 .27.18.59.69.49A10.02 10.02 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z"/></svg>);
@@ -63,8 +63,18 @@ export function Footer({ profile }: { profile: Profile }) {
           </ul>
         </div>
       </div>
-      <div className="border-t border-white/8 px-5 py-5 text-center text-xs text-[#7f8fb3]">
-        Â© {new Date().getFullYear()} {profile.name}. Dibuat dengan Next.js.
+      <div className="border-t border-white/8 px-5 py-5">
+        <div className="mx-auto flex max-w-7xl items-center justify-center gap-2 text-xs text-[#7f8fb3]">
+          <span>© {new Date().getFullYear()} {profile.name}. Dibuat dengan Next.js.</span>
+          <Link
+            href="/admin/login"
+            aria-label="Admin"
+            title="Admin"
+            className="inline-flex h-6 w-6 items-center justify-center rounded-md text-[#7f8fb3]/25 transition hover:text-[#f2c46d]/80"
+          >
+            <Lock size={11} />
+          </Link>
+        </div>
       </div>
     </footer>
   );

@@ -17,17 +17,22 @@ export default function AdminPage() {
   const [saving, setSaving] = useState(false);
   const [uploadingKey, setUploadingKey] = useState<string | null>(null);
   const [notice, setNotice] = useState("");
+  const [storageMode, setStorageMode] = useState<"kv" | "readonly" | "local">("local");
 
   useEffect(() => {
     (async () => {
-      const me = await fetch("/api/auth/me").then((r) => r.json());
+      const me = await fetch("/api/auth/me", { cache: "no-store" }).then((r) => r.json());
       if (!me.admin) { router.push("/admin/login"); return; }
-      const [c, m] = await Promise.all([
-        fetch("/api/content").then((r) => r.json()),
-        fetch("/api/messages").then((r) => r.json()),
+      if (me.storage) setStorageMode(me.storage);
+      const [cRes, mRes] = await Promise.all([
+        fetch("/api/content", { cache: "no-store" }),
+        fetch("/api/messages", { cache: "no-store" }),
       ]);
+      if (mRes.status === 401) { router.push("/admin/login"); return; }
+      const c = await cRes.json();
+      const m = await mRes.json();
       setContent(c);
-      setMessages(m);
+      setMessages(Array.isArray(m) ? m : []);
     })();
   }, [router]);
 
@@ -35,9 +40,22 @@ export default function AdminPage() {
     if (!content) return;
     setSaving(true);
     setNotice("");
-    const res = await fetch("/api/content", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(content) });
+    const res = await fetch("/api/content", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(content),
+    });
+    const data = await res.json().catch(() => ({}));
     setSaving(false);
-    if (!res.ok) { setNotice("Gagal menyimpan. Pastikan kamu sudah login."); return; }
+    if (res.status === 401) {
+      setNotice(data.error || "Sesi admin berakhir. Mengarahkan ke login...");
+      router.push("/admin/login");
+      return;
+    }
+    if (!res.ok) {
+      setNotice(data.error || "Gagal menyimpan perubahan.");
+      return;
+    }
     setNotice("Tersimpan! Perubahan akan tampil di website.");
   }
 
@@ -142,6 +160,11 @@ export default function AdminPage() {
             </button>
           )}
         </div>
+        {storageMode === "readonly" && (
+          <div className="mt-4 rounded-xl border border-amber-400/30 bg-amber-500/10 px-4 py-3 text-sm leading-6 text-amber-200">
+            <strong>Perhatian (Mode Vercel):</strong> Penyimpanan file di Vercel bersifat read-only. Agar perubahan profil, proyek, sertifikat, dan pesan tersimpan permanen di public link, tambahkan <strong>Upstash Redis / Vercel KV</strong> (<code>KV_REST_API_URL</code> &amp; <code>KV_REST_API_TOKEN</code>) di <em>Settings → Environment Variables</em> Vercel, lalu redeploy.
+          </div>
+        )}
         {notice && <p className="mt-4 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-[#d7e3ff]">{notice}</p>}
 
         {tab === "profil" && (

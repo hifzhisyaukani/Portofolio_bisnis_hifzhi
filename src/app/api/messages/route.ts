@@ -1,37 +1,67 @@
 import { NextResponse } from "next/server";
-import { getMessages, saveMessages } from "@/lib/content";
-import { isAdmin } from "@/lib/auth";
+import { getMessages, saveMessages, StorageConfigError } from "@/lib/content";
+import {
+  checkRateLimit,
+  getClientIp,
+  isAdmin,
+  recordRateHit,
+} from "@/lib/auth";
 import type { ContactMessage } from "@/lib/types";
+
+const CONTACT_WINDOW_MS = 10 * 60 * 1000; // 10 menit
+const MAX_CONTACT_PER_WINDOW = 5;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export async function GET() {
   if (!(await isAdmin())) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
   const messages = await getMessages();
-  return NextResponse.json(messages);
+  return NextResponse.json(messages, {
+    headers: { "Cache-Control": "no-store" },
+  });
 }
 
 export async function POST(request: Request) {
+  const ip = getClientIp(request);
+  const rateKey = `contact:${ip}`;
+  const rate = checkRateLimit(rateKey, MAX_CONTACT_PER_WINDOW, CONTACT_WINDOW_MS);
+  if (!rate.allowed) {
+    return NextResponse.json(
+      { error: "Terlalu banyak pesan dikirim. Coba lagi beberapa menit lagi." },
+      { status: 429 }
+    );
+  }
+
   try {
     const body = await request.json();
     const { name, email, subject, message } = body || {};
-    if (!name || !email || !message) {
-      return NextResponse.json({ error: "Data tidak lengkap" }, { status: 400 });
+    const cleanEmail = String(email || "").trim().slice(0, 160);
+    if (!name || !cleanEmail || !message) {
+      return NextResponse.json({ error: "Data tidak lengkap." }, { status: 400 });
     }
+    if (!EMAIL_RE.test(cleanEmail)) {
+      return NextResponse.json({ error: "Format email tidak valid." }, { status: 400 });
+    }
+
     const messages = await getMessages();
     const item: ContactMessage = {
       id: `m_${Date.now()}`,
-      name: String(name).slice(0, 120),
-      email: String(email).slice(0, 160),
-      subject: String(subject || "").slice(0, 160),
-      message: String(message).slice(0, 4000),
+      name: String(name).trim().slice(0, 120),
+      email: cleanEmail,
+      subject: String(subject || "").trim().slice(0, 160),
+      message: String(message).trim().slice(0, 4000),
       createdAt: new Date().toISOString(),
       read: false,
     };
     messages.unshift(item);
     await saveMessages(messages);
+    recordRateHit(rateKey, CONTACT_WINDOW_MS);
     return NextResponse.json({ ok: true });
-  } catch {
+  } catch (err) {
+    if (err instanceof StorageConfigError) {
+      return NextResponse.json({ error: err.message }, { status: 503 });
+    }
     return NextResponse.json({ error: "Server error" }, { status: 500 });
   }
 }
@@ -43,7 +73,7 @@ export async function PATCH(request: Request) {
   try {
     const { id, read } = await request.json();
     if (!id) {
-      return NextResponse.json({ error: "ID diperlukan" }, { status: 400 });
+      return NextResponse.json({ error: "ID diperlukan." }, { status: 400 });
     }
     const messages = await getMessages();
     const updated = messages.map((m) =>
@@ -51,7 +81,10 @@ export async function PATCH(request: Request) {
     );
     await saveMessages(updated);
     return NextResponse.json({ ok: true });
-  } catch {
+  } catch (err) {
+    if (err instanceof StorageConfigError) {
+      return NextResponse.json({ error: err.message }, { status: 503 });
+    }
     return NextResponse.json({ error: "Invalid data" }, { status: 400 });
   }
 }
@@ -63,12 +96,15 @@ export async function DELETE(request: Request) {
   try {
     const { id } = await request.json();
     if (!id) {
-      return NextResponse.json({ error: "ID diperlukan" }, { status: 400 });
+      return NextResponse.json({ error: "ID diperlukan." }, { status: 400 });
     }
     const messages = await getMessages();
     await saveMessages(messages.filter((m) => m.id !== id));
     return NextResponse.json({ ok: true });
-  } catch {
+  } catch (err) {
+    if (err instanceof StorageConfigError) {
+      return NextResponse.json({ error: err.message }, { status: 503 });
+    }
     return NextResponse.json({ error: "Invalid data" }, { status: 400 });
   }
 }
