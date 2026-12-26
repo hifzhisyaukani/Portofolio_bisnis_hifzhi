@@ -52,7 +52,7 @@ export function ContactForm() {
         {status === "loading" ? "Mengirim..." : "Kirim Pesan"} <Send size={16} />
       </button>
       {msg && (
-        <p className={`text-sm ${status === "ok" ? "text-emerald-300" : "text-rose-300"}`}>{msg}</p>
+        <p className={`text-sm ${status === "ok" ? "text-emerald-700" : "text-rose-600"}`}>{msg}</p>
       )}
     </form>
   );

@@ -113,7 +113,7 @@ export async function saveContent(content: SiteContent): Promise<void> {
   } catch (err) {
     if (isReadOnlyFsError(err) || isVercelEnv()) {
       throw new StorageConfigError(
-        "Penyimpanan file Vercel bersifat read-only. Tambahkan Upstash Redis / Vercel KV (KV_REST_API_URL & KV_REST_API_TOKEN) di Environment Variables Vercel agar perubahan tersimpan permanen."
+        "Penyimpanan file Vercel bersifat read-only. Tambahkan Upstash Redis / Vercel KV (666 & KV_REST_API_TOKEN) di Environment Variables Vercel agar perubahan tersimpan permanen."
       );
     }
     throw err;
