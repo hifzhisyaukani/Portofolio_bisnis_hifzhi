@@ -19,7 +19,8 @@ function isValidContent(body: unknown): body is SiteContent {
     Array.isArray(c.softSkills) &&
     Array.isArray(c.mainSkills) &&
     Array.isArray(c.projects) &&
-    Array.isArray(c.certificates)
+    Array.isArray(c.certificates) &&
+    Array.isArray(c.services)
   );
 }
 
@@ -52,6 +53,8 @@ export async function PUT(request: Request) {
     revalidatePath("/projects");
     revalidatePath("/certificates");
     revalidatePath("/contact");
+    revalidatePath("/services");
+    revalidatePath("/projects");
     return NextResponse.json({
       ok: true,
       storage: isKvConfigured() ? "kv" : isVercelEnv() ? "readonly" : "local",

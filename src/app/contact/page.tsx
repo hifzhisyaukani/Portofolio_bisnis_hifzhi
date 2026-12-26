@@ -16,8 +16,14 @@ function InstagramIcon({ size = 18 }: { size?: number }) {
 
 export const instant = false;
 
-export default async function ContactPage() {
+export default async function ContactPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ service?: string }>;
+}) {
   const { profile } = await getContent();
+  const params = await searchParams;
+  const initialService = String(params.service || "");
   return (
     <div className="page-wrap">
       <Navbar profile={profile} />
@@ -66,13 +72,13 @@ export default async function ContactPage() {
             <div className="mt-8">
               <p className="text-sm font-700 text-[#1a1a1a]">Social</p>
               <div className="mt-4 flex gap-3">
-                {profile.github && (
+                {profile.github && profile.github !== "https://github.com/" && (
                   <a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub" className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-black/10 text-[#1a1a1a] transition hover:bg-[#1a1a1a] hover:text-white"><GitHubIcon size={18} /></a>
                 )}
-                {profile.linkedin && (
+                {profile.linkedin && profile.linkedin !== "https://www.linkedin.com/" && (
                   <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-black/10 text-[#1a1a1a] transition hover:bg-[#1a1a1a] hover:text-white"><LinkedInIcon size={18} /></a>
                 )}
-                {profile.instagram && (
+                {profile.instagram && profile.instagram !== "https://www.instagram.com/" && (
                   <a href={profile.instagram} target="_blank" rel="noreferrer" aria-label="Instagram" className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-black/10 text-[#1a1a1a] transition hover:bg-[#1a1a1a] hover:text-white"><InstagramIcon size={18} /></a>
                 )}
               </div>
@@ -82,7 +88,7 @@ export default async function ContactPage() {
           <div className="soft-card rounded-3xl p-7 sm:p-8">
             <h2 className="font-display text-2xl font-700 tracking-tight text-[#1a1a1a]">Kirim pesan</h2>
             <p className="mt-3 mb-7 text-sm leading-7 text-[#666]">Isi form di bawah dan pesanmu akan masuk ke dashboard admin.</p>
-            <ContactForm />
+            <ContactForm initialService={initialService} whatsappUrl={profile.whatsapp} />
           </div>
         </div>
       </main>

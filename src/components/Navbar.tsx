@@ -183,6 +183,28 @@ function MailAppIcon() {
   );
 }
 
+function WhatsAppAppIcon() {
+  return (
+    <svg viewBox="0 0 48 48" className="h-full w-full drop-shadow-sm" aria-hidden="true">
+      <rect x="3" y="3" width="42" height="42" rx="10" fill="#25D366" />
+      <path d="M24.2 12.2a11.7 11.7 0 0 0-10 17.7L12.5 36l6.2-1.6a11.7 11.7 0 1 0 5.5-22.2Z" fill="none" stroke="#fff" strokeWidth="2.5" />
+      <path d="M19.1 18.2c.4-.9.8-.9 1.2-.9h.8c.2 0 .5.1.7.5l1.1 2.5c.2.4.1.7-.1 1l-.8 1c-.2.2-.3.5-.1.8.6 1.1 1.5 2 2.6 2.6.3.2.6.2.8-.1l1-1.2c.3-.3.6-.4 1-.2l2.4 1.1c.4.2.6.5.5.8-.2 1.2-.8 2.1-1.8 2.6-.9.5-2.1.6-3.5.2-1.8-.5-4-1.8-5.6-3.4-1.6-1.6-2.7-3.5-3.1-5.2-.3-1.2-.1-2.2.5-3Z" fill="#fff" />
+    </svg>
+  );
+}
+
+function ServicesIcon() {
+  return (
+    <svg viewBox="0 0 48 48" className="h-full w-full drop-shadow-sm" aria-hidden="true">
+      <rect x="3" y="3" width="42" height="42" rx="10" fill="#fff" stroke="#e2e2e2" strokeWidth="1" />
+      <path d="M17 15v-2.5A2.5 2.5 0 0 1 19.5 10h9A2.5 2.5 0 0 1 31 12.5V15" fill="none" stroke="#e85d4a" strokeWidth="2.5" />
+      <rect x="11" y="15" width="26" height="22" rx="4" fill="#f4b9ae" />
+      <path d="M11 23c3.5 2.5 7.5 3.5 13 3.5S31 25.5 37 23" fill="none" stroke="#e85d4a" strokeWidth="2" />
+      <rect x="21" y="21" width="6" height="6" rx="2" fill="#fff" />
+    </svg>
+  );
+}
+
 function TrashIcon() {
   return (
     <svg viewBox="0 0 48 48" className="h-full w-full drop-shadow-sm" aria-hidden="true">
@@ -257,19 +279,18 @@ export function Navbar({
           <TerminalIcon />
         </DockSlot>
 
+        <DockSlot
+          label="Jasa & Paket"
+          href="/services"
+        >
+          <ServicesIcon />
+        </DockSlot>
+
         {hasGitHub ? (
           <DockSlot label="GitHub" href={profile.github} external>
             <GitHubAppIcon />
           </DockSlot>
-        ) : (
-          <DockSlot
-            label="GitHub / Proyek"
-            href={singlePage ? undefined : "/projects"}
-            onClick={onProjectsClick}
-          >
-            <GitHubAppIcon />
-          </DockSlot>
-        )}
+        ) : null}
 
         <DockSlot
           label="Catatan / Bio"
@@ -293,29 +314,13 @@ export function Navbar({
           <DockSlot label="LinkedIn" href={profile.linkedin} external>
             <LinkedInAppIcon />
           </DockSlot>
-        ) : (
-          <DockSlot
-            label="LinkedIn / Kontak"
-            href={singlePage ? undefined : "/contact"}
-            onClick={onContactClick}
-          >
-            <LinkedInAppIcon />
-          </DockSlot>
-        )}
+        ) : null}
 
         {hasInstagram ? (
           <DockSlot label="Instagram" href={profile.instagram} external>
             <InstagramAppIcon />
           </DockSlot>
-        ) : (
-          <DockSlot
-            label="Instagram / Kontak"
-            href={singlePage ? undefined : "/contact"}
-            onClick={onContactClick}
-          >
-            <InstagramAppIcon />
-          </DockSlot>
-        )}
+        ) : null}
 
         <DockSlot
           label="Kirim Pesan"
@@ -324,6 +329,12 @@ export function Navbar({
         >
           <MailAppIcon />
         </DockSlot>
+
+        {profile.whatsapp && (
+          <DockSlot label="WhatsApp Urgent" href={profile.whatsapp} external>
+            <WhatsAppAppIcon />
+          </DockSlot>
+        )}
 
         <div className="dock-divider mx-0.5 sm:mx-1" />
 

@@ -354,7 +354,7 @@ export function DesktopHome({
                 alt={entry.title}
                 fill
                 draggable={false}
-                className="object-cover"
+                className="object-cover object-[50%_20%]"
                 sizes="96px"
               />
             </div>

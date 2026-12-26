@@ -46,6 +46,9 @@ export default async function ProjectsPage() {
                 <h2 className="font-display text-xl font-700 tracking-tight text-[#1a1a1a]">{p.title}</h2>
                 <p className="mt-3 flex-1 text-sm leading-7 text-[#666]">{p.description}</p>
                 <div className="mt-5 flex items-center gap-4">
+                  <Link href={`/projects/${p.id}`} className="inline-flex items-center gap-2 text-sm font-700 text-[#1a1a1a] underline underline-offset-4">
+                    Lihat Studi Kasus <ArrowUpRight size={14} />
+                  </Link>
                   {p.demoUrl ? (
                     <a href={p.demoUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-700 text-[#1a1a1a] underline underline-offset-4">
                       Live Demo <ExternalLink size={14} />

@@ -7,6 +7,10 @@ export type Project = {
   demoUrl?: string;
   repoUrl?: string;
   featured: boolean;
+  role?: string;
+  challenge?: string;
+  solution?: string;
+  result?: string;
 };
 
 export type Certificate = {
@@ -16,6 +20,25 @@ export type Certificate = {
   category: string;
   image: string;
   date?: string;
+};
+
+export type ServiceFaq = {
+  question: string;
+  answer: string;
+};
+
+export type Service = {
+  id: string;
+  slug: string;
+  title: string;
+  shortDescription: string;
+  description: string;
+  startingPrice: string;
+  deliveryTime: string;
+  features: string[];
+  faqs: ServiceFaq[];
+  popular: boolean;
+  active: boolean;
 };
 
 export type Skill = {
@@ -48,6 +71,7 @@ export type SiteContent = {
   mainSkills: string[];
   projects: Project[];
   certificates: Certificate[];
+  services: Service[];
 };
 
 export type ContactMessage = {
@@ -58,4 +82,8 @@ export type ContactMessage = {
   message: string;
   createdAt: string;
   read: boolean;
+  budget?: string;
+  deadline?: string;
+  service?: string;
+  status?: "baru" | "dikontak" | "negosiasi" | "deal" | "selesai";
 };

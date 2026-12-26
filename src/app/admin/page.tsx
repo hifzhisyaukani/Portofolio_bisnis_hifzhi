@@ -1,13 +1,26 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import type { Certificate, ContactMessage, Project, SiteContent } from "@/lib/types";
+import type { Certificate, ContactMessage, Project, Service, SiteContent } from "@/lib/types";
 import { Check, LogOut, Plus, Save, Trash2, Upload } from "lucide-react";
 
-type Tab = "profil" | "skills" | "proyek" | "sertifikat" | "pesan";
+type Tab = "profil" | "skills" | "proyek" | "sertifikat" | "layanan" | "pesan";
 
 const emptyProject: Project = { id: "", title: "", description: "", image: "/assets/project/projek portofolio.png", tags: ["Web"], demoUrl: "", repoUrl: "", featured: false };
 const emptyCert: Certificate = { id: "", title: "", issuer: "", category: "General", image: "", date: "" };
+const emptyService: Service = {
+  id: "",
+  slug: "",
+  title: "",
+  shortDescription: "",
+  description: "",
+  startingPrice: "",
+  deliveryTime: "",
+  features: [],
+  faqs: [],
+  popular: false,
+  active: true,
+};
 
 export default function AdminPage() {
   const router = useRouter();
@@ -76,6 +89,19 @@ export default function AdminPage() {
     }
   }
 
+  async function updateMessageStatus(id: string, status: NonNullable<ContactMessage["status"]>) {
+    const res = await fetch("/api/messages", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id, status }),
+    });
+    if (res.ok) {
+      setMessages((prev) => prev.map((message) => (
+        message.id === id ? { ...message, status } : message
+      )));
+    }
+  }
+
   async function deleteMessage(id: string) {
     const res = await fetch("/api/messages", {
       method: "DELETE",
@@ -134,11 +160,12 @@ export default function AdminPage() {
       </div>
 
       <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8">
-        <div className="grid gap-4 sm:grid-cols-4">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {[
             { label: "Proyek", value: content.projects.length },
             { label: "Sertifikat", value: content.certificates.length },
             { label: "Skill", value: content.skills.length },
+            { label: "Layanan", value: content.services?.length || 0 },
             { label: "Pesan", value: messages.length },
           ].map((s) => (
             <div key={s.label} className="rounded-2xl border border-white/10 bg-[#11264d]/50 p-5">
@@ -149,7 +176,7 @@ export default function AdminPage() {
         </div>
 
         <div className="mt-8 flex flex-wrap gap-3">
-          {(["profil", "skills", "proyek", "sertifikat", "pesan"] as Tab[]).map((t) => (
+          {(["profil", "skills", "proyek", "sertifikat", "layanan", "pesan"] as Tab[]).map((t) => (
             <button key={t} onClick={() => setTab(t)} className={`rounded-full px-5 py-2.5 text-sm font-700 capitalize ${tab === t ? "bg-[#f2c46d] text-[#13203a]" : "border border-white/10 bg-white/[0.03] text-[#d7e3ff]"}`}>
               {t}
             </button>
@@ -276,6 +303,10 @@ export default function AdminPage() {
                   <div><label className="field-label">Tags (pisahkan koma)</label><input className="input" value={p.tags.join(", ")} onChange={(e) => { const projects = [...content.projects]; projects[i] = { ...p, tags: e.target.value.split(",").map(s=>s.trim()).filter(Boolean) }; setContent({ ...content, projects }); }} /></div>
                   <div><label className="field-label">Demo URL</label><input className="input" value={p.demoUrl || ""} onChange={(e) => { const projects = [...content.projects]; projects[i] = { ...p, demoUrl: e.target.value }; setContent({ ...content, projects }); }} /></div>
                   <div><label className="field-label">Repo URL</label><input className="input" value={p.repoUrl || ""} onChange={(e) => { const projects = [...content.projects]; projects[i] = { ...p, repoUrl: e.target.value }; setContent({ ...content, projects }); }} /></div>
+                  <div><label className="field-label">Peran dalam proyek</label><input className="input" value={p.role || ""} onChange={(e) => { const projects = [...content.projects]; projects[i] = { ...p, role: e.target.value }; setContent({ ...content, projects }); }} /></div>
+                  <div><label className="field-label">Tantangan</label><textarea className="input min-h-[90px]" value={p.challenge || ""} onChange={(e) => { const projects = [...content.projects]; projects[i] = { ...p, challenge: e.target.value }; setContent({ ...content, projects }); }} /></div>
+                  <div><label className="field-label">Solusi</label><textarea className="input min-h-[90px]" value={p.solution || ""} onChange={(e) => { const projects = [...content.projects]; projects[i] = { ...p, solution: e.target.value }; setContent({ ...content, projects }); }} /></div>
+                  <div><label className="field-label">Hasil</label><textarea className="input min-h-[90px]" value={p.result || ""} onChange={(e) => { const projects = [...content.projects]; projects[i] = { ...p, result: e.target.value }; setContent({ ...content, projects }); }} /></div>
                   <label className="flex items-center gap-3 text-sm text-[#d7e3ff]"><input type="checkbox" checked={p.featured} onChange={(e) => { const projects = [...content.projects]; projects[i] = { ...p, featured: e.target.checked }; setContent({ ...content, projects }); }} /> Tampilkan sebagai featured di Home</label>
                 </div>
               </div>
@@ -321,6 +352,45 @@ export default function AdminPage() {
                       </label>
                     </div>
                   </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {tab === "layanan" && (
+          <div className="mt-6 space-y-5">
+            <button
+              onClick={() => setContent({
+                ...content,
+                services: [{ ...emptyService, id: `s_${Date.now()}`, slug: `layanan-baru-${Date.now()}`, title: "Layanan Baru" }, ...content.services],
+              })}
+              className="inline-flex items-center gap-2 rounded-xl bg-[#f2c46d] px-4 py-2.5 text-sm font-700 text-[#13203a]"
+            >
+              <Plus size={16} /> Tambah Layanan
+            </button>
+            {(content.services || []).map((service, i) => (
+              <div key={service.id} className="rounded-3xl border border-white/10 bg-[#11264d]/40 p-6">
+                <div className="mb-4 flex items-center justify-between gap-4">
+                  <p className="font-display font-700 text-white">Layanan #{i + 1}</p>
+                  <button
+                    onClick={() => setContent({ ...content, services: content.services.filter((item) => item.id !== service.id) })}
+                    className="inline-flex items-center gap-2 rounded-xl border border-rose-400/20 px-3 py-2 text-sm text-rose-300 hover:bg-rose-500/10"
+                  >
+                    <Trash2 size={15} /> Hapus
+                  </button>
+                </div>
+                <div className="grid gap-4 md:grid-cols-2">
+                  <div><label className="field-label">Nama layanan</label><input className="input" value={service.title} onChange={(e) => { const services = [...content.services]; services[i] = { ...service, title: e.target.value }; setContent({ ...content, services }); }} /></div>
+                  <div><label className="field-label">Slug URL</label><input className="input" value={service.slug} onChange={(e) => { const services = [...content.services]; services[i] = { ...service, slug: e.target.value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") }; setContent({ ...content, services }); }} /></div>
+                  <div className="md:col-span-2"><label className="field-label">Ringkasan singkat</label><textarea className="input min-h-[80px]" value={service.shortDescription} onChange={(e) => { const services = [...content.services]; services[i] = { ...service, shortDescription: e.target.value }; setContent({ ...content, services }); }} /></div>
+                  <div className="md:col-span-2"><label className="field-label">Deskripsi</label><textarea className="input min-h-[100px]" value={service.description} onChange={(e) => { const services = [...content.services]; services[i] = { ...service, description: e.target.value }; setContent({ ...content, services }); }} /></div>
+                  <div><label className="field-label">Harga mulai</label><input className="input" value={service.startingPrice} onChange={(e) => { const services = [...content.services]; services[i] = { ...service, startingPrice: e.target.value }; setContent({ ...content, services }); }} /></div>
+                  <div><label className="field-label">Estimasi pengerjaan</label><input className="input" value={service.deliveryTime} onChange={(e) => { const services = [...content.services]; services[i] = { ...service, deliveryTime: e.target.value }; setContent({ ...content, services }); }} /></div>
+                  <div className="md:col-span-2"><label className="field-label">Fitur (pisahkan dengan koma)</label><textarea className="input min-h-[80px]" value={service.features.join(", ")} onChange={(e) => { const services = [...content.services]; services[i] = { ...service, features: e.target.value.split(",").map((item) => item.trim()).filter(Boolean) }; setContent({ ...content, services }); }} /></div>
+                  <div className="md:col-span-2"><label className="field-label">FAQ (format: Pertanyaan | Jawaban, pisahkan tiap FAQ dengan baris baru)</label><textarea className="input min-h-[120px]" value={service.faqs.map((faq) => `${faq.question} | ${faq.answer}`).join("\n")} onChange={(e) => { const faqs = e.target.value.split("\n").map((line) => { const [question, ...answerParts] = line.split("|"); return { question: question?.trim() || "", answer: answerParts.join("|").trim() }; }).filter((faq) => faq.question); const services = [...content.services]; services[i] = { ...service, faqs }; setContent({ ...content, services }); }} /></div>
+                  <label className="flex items-center gap-3 text-sm text-[#d7e3ff]"><input type="checkbox" checked={service.popular} onChange={(e) => { const services = [...content.services]; services[i] = { ...service, popular: e.target.checked }; setContent({ ...content, services }); }} /> Tandai sebagai populer</label>
+                  <label className="flex items-center gap-3 text-sm text-[#d7e3ff]"><input type="checkbox" checked={service.active} onChange={(e) => { const services = [...content.services]; services[i] = { ...service, active: e.target.checked }; setContent({ ...content, services }); }} /> Tampilkan di halaman jasa</label>
                 </div>
               </div>
             ))}
@@ -374,9 +444,28 @@ export default function AdminPage() {
                   <div>
                     <p className="font-display font-700 text-white">{m.name} <span className="font-sans text-sm font-500 text-[#a9b7d6]">&lt;{m.email}&gt;</span></p>
                     <p className="mt-1 text-sm text-[#f2c46d]">{m.subject}</p>
+                        {(m.service || m.budget || m.deadline) && (
+                          <div className="mt-2 flex flex-wrap gap-2 text-xs text-[#a9b7d6]">
+                            {m.service && <span className="rounded-full border border-white/10 px-2.5 py-1">Layanan: {m.service}</span>}
+                            {m.budget && <span className="rounded-full border border-white/10 px-2.5 py-1">Budget: {m.budget}</span>}
+                            {m.deadline && <span className="rounded-full border border-white/10 px-2.5 py-1">Deadline: {m.deadline}</span>}
+                          </div>
+                        )}
                   </div>
                   <div className="flex items-center gap-2">
                     <p className="text-xs text-[#7f8fb3]">{new Date(m.createdAt).toLocaleString("id-ID")}</p>
+                        <select
+                          className="rounded-xl border border-white/10 bg-[#08142c] px-3 py-1.5 text-xs text-[#d7e3ff]"
+                          value={m.status || "baru"}
+                          onChange={(e) => updateMessageStatus(m.id, e.target.value as NonNullable<ContactMessage["status"]>)}
+                          aria-label={`Status inquiry ${m.name}`}
+                        >
+                          <option value="baru">Baru</option>
+                          <option value="dikontak">Dikontak</option>
+                          <option value="negosiasi">Negosiasi</option>
+                          <option value="deal">Deal</option>
+                          <option value="selesai">Selesai</option>
+                        </select>
                     <button
                       onClick={() => toggleReadMessage(m.id, m.read)}
                       className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-600 ${m.read ? "border-emerald-400/30 bg-emerald-500/10 text-emerald-300" : "border-white/10 text-[#d7e3ff] hover:border-[#f2c46d]/40"}`}

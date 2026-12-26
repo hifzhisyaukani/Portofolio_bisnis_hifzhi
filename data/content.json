@@ -7,10 +7,10 @@
     "headline": "Membangun solusi digital yang rapi, fungsional, dan berdampak.",
     "bio": "Saya adalah individu yang berfokus pada bidang pengembangan perangkat lunak dan gim dengan pengalaman dalam pemrograman, pembuatan website, serta pengelolaan proyek berbasis teknologi. Memiliki komitmen tinggi terhadap logika, kreativitas, dan ketelitian dalam menulis kode, serta terbiasa bekerja secara mandiri maupun berkolaborasi dalam tim pengembang untuk mencapai hasil yang optimal.",
     "email": "hifzhisyaukani@gmail.com",
-    "whatsapp": "https://wa.me/6280000000000",
-    "github": "https://github.com/",
-    "linkedin": "https://www.linkedin.com/",
-    "instagram": "https://www.instagram.com/",
+    "whatsapp": "https://wa.me/6289517354572",
+    "github": "https://github.com/hifzhisyaukani",
+    "linkedin": "https://www.linkedin.com/in/mochammad-hifzhi-syaukani-a9a006426",
+    "instagram": "https://www.instagram.com/hfzi_25?utm_source=ig_web_button_share_sheet&dmpr=ZDNlZDc0MzIxNw==",
     "heroImage": "/assets/images/foto-hifzhi.jpg",
     "aboutImage": "/assets/images/foto-formal.jpg",
     "cvUrl": "#"
@@ -55,6 +55,87 @@
     "Pemrograman Dasar",
     "Database Management"
   ],
+  "services": [
+    {
+      "id": "s1",
+      "slug": "company-profile",
+      "title": "Website Company Profile",
+      "shortDescription": "Website profesional untuk memperkenalkan bisnis, layanan, dan identitas brand.",
+      "description": "Saya membantu UMKM, organisasi, dan startup membuat website company profile yang rapi, informatif, responsif, dan mudah ditemukan di Google.",
+      "startingPrice": "Rp 1.500.000",
+      "deliveryTime": "7-14 hari",
+      "features": [
+        "Desain responsif",
+        "Halaman profil & layanan",
+        "Form kontak dan WhatsApp",
+        "Dasar SEO",
+        "Integrasi Google Maps",
+        "Panduan pengelolaan"
+      ],
+      "faqs": [
+        {
+          "question": "Apakah sudah termasuk domain dan hosting?",
+          "answer": "Dapat dikerjakan terpisah atau disesuaikan dengan paket hosting dan domain yang tersedia."
+        },
+        {
+          "question": "Berapa kali revisi tersedia?",
+          "answer": "Revisi tersedia selama proses pengerjaan sesuai ruang lingkup yang disepakati."
+        }
+      ],
+      "popular": true,
+      "active": true
+    },
+    {
+      "id": "s2",
+      "slug": "landing-page",
+      "title": "Landing Page",
+      "shortDescription": "Halaman promosi fokus untuk campaign, produk, event, atau kebutuhan bisnis.",
+      "description": "Landing page dibuat untuk memaksimalkan pesan utama dan mendorong pengunjung melakukan aksi, seperti menghubungi WhatsApp atau mendaftar.",
+      "startingPrice": "Rp 750.000",
+      "deliveryTime": "3-7 hari",
+      "features": [
+        "Satu halaman fokus",
+        "Desain responsif",
+        "Call-to-action kuat",
+        "Form atau WhatsApp",
+        "Dasar SEO",
+        "Persiapan analytics"
+      ],
+      "faqs": [
+        {
+          "question": "Apakah bisa untuk campaign berjangka pendek?",
+          "answer": "Ya. Landing page sangat cocok untuk promosi produk, event, kampanye, atau program terbatas."
+        }
+      ],
+      "popular": false,
+      "active": true
+    },
+    {
+      "id": "s3",
+      "slug": "portfolio-personal",
+      "title": "Website Portfolio Pribadi",
+      "shortDescription": "Portofolio personal yang membantu menampilkan hasil karya dan membangun personal brand.",
+      "description": "Website portofolio yang dirancang untuk freelancer, pelajar, kreator, atau profesional agar profil dan karya lebih mudah dinilai klien maupun recruiter.",
+      "startingPrice": "Rp 900.000",
+      "deliveryTime": "5-10 hari",
+      "features": [
+        "Profil dan keahlian",
+        "Galeri proyek",
+        "Sertifikat atau pencapaian",
+        "Form kontak",
+        "Desain responsif",
+        "Dasar SEO"
+      ],
+      "faqs": [
+        {
+          "question": "Apakah desain bisa disesuaikan?",
+          "answer": "Ya. Struktur dan tampilan dapat disesuaikan dengan identitas personal serta jenis karya yang ditampilkan."
+        }
+      ],
+      "popular": false,
+      "active": true
+    }
+  ],
   "projects": [
     {
       "id": "p1",
@@ -67,7 +148,11 @@
       ],
       "demoUrl": "",
       "repoUrl": "",
-      "featured": true
+      "featured": true,
+      "role": "Full-stack developer",
+      "challenge": "Memerlukan alur pemesanan ojek yang jelas, data pengguna terstruktur, dan tampilan yang mudah digunakan.",
+      "solution": "Merancang alur pemesanan, tampilan responsif, serta pengelolaan data untuk kebutuhan pelanggan dan penyedia layanan.",
+      "result": "Alur pemesanan menjadi lebih terstruktur dan proyek menjadi contoh implementasi sistem web berbasis kebutuhan pengguna."
     },
     {
       "id": "p2",

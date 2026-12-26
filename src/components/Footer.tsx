@@ -23,13 +23,13 @@ export function Footer({ profile }: { profile: Profile }) {
             {profile.headline}
           </p>
           <div className="mt-5 flex gap-3">
-            {profile.github && (
+            {profile.github && profile.github !== "https://github.com/" && (
               <a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub" className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-black/10 text-[#333] transition hover:bg-[#1a1a1a] hover:text-white"><GitHubIcon size={18} /></a>
             )}
-            {profile.linkedin && (
+            {profile.linkedin && profile.linkedin !== "https://www.linkedin.com/" && (
               <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-black/10 text-[#333] transition hover:bg-[#1a1a1a] hover:text-white"><LinkedInIcon size={18} /></a>
             )}
-            {profile.instagram && (
+            {profile.instagram && profile.instagram !== "https://www.instagram.com/" && (
               <a href={profile.instagram} target="_blank" rel="noreferrer" aria-label="Instagram" className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-black/10 text-[#333] transition hover:bg-[#1a1a1a] hover:text-white"><InstagramIcon size={18} /></a>
             )}
             <a href={`mailto:${profile.email}`} aria-label="Email" className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-black/10 text-[#333] transition hover:bg-[#1a1a1a] hover:text-white"><Mail size={18} /></a>
@@ -41,6 +41,7 @@ export function Footer({ profile }: { profile: Profile }) {
           <ul className="mt-4 space-y-3 text-sm text-[#666]">
             <li><Link href="/" className="hover:text-[#1a1a1a]">Beranda</Link></li>
             <li><Link href="/projects" className="hover:text-[#1a1a1a]">Proyek</Link></li>
+            <li><Link href="/services" className="hover:text-[#1a1a1a]">Jasa</Link></li>
             <li><Link href="/certificates" className="hover:text-[#1a1a1a]">Sertifikat</Link></li>
             <li><Link href="/contact" className="hover:text-[#1a1a1a]">Kontak</Link></li>
           </ul>

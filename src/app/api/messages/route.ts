@@ -35,7 +35,7 @@ export async function POST(request: Request) {
 
   try {
     const body = await request.json();
-    const { name, email, subject, message } = body || {};
+    const { name, email, subject, message, budget, deadline, service } = body || {};
     const cleanEmail = String(email || "").trim().slice(0, 160);
     if (!name || !cleanEmail || !message) {
       return NextResponse.json({ error: "Data tidak lengkap." }, { status: 400 });
@@ -53,6 +53,10 @@ export async function POST(request: Request) {
       message: String(message).trim().slice(0, 4000),
       createdAt: new Date().toISOString(),
       read: false,
+      budget: String(budget || "").trim().slice(0, 160),
+      deadline: String(deadline || "").trim().slice(0, 160),
+      service: String(service || "").trim().slice(0, 160),
+      status: "baru",
     };
     messages.unshift(item);
     await saveMessages(messages);
@@ -71,13 +75,22 @@ export async function PATCH(request: Request) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
   try {
-    const { id, read } = await request.json();
+    const { id, read, status } = await request.json();
     if (!id) {
       return NextResponse.json({ error: "ID diperlukan." }, { status: 400 });
     }
     const messages = await getMessages();
+    const allowedStatuses = ["baru", "dikontak", "negosiasi", "deal", "selesai"];
     const updated = messages.map((m) =>
-      m.id === id ? { ...m, read: Boolean(read) } : m
+      m.id === id
+        ? {
+            ...m,
+            read: typeof read === "boolean" ? read : m.read,
+            status: allowedStatuses.includes(String(status || ""))
+              ? status
+              : m.status || "baru",
+          }
+        : m
     );
     await saveMessages(updated);
     return NextResponse.json({ ok: true });

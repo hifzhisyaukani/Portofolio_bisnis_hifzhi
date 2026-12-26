@@ -86,20 +86,27 @@ function isReadOnlyFsError(err: unknown): boolean {
 }
 
 export async function getContent(): Promise<SiteContent> {
+  let content: SiteContent | undefined;
   if (isKvConfigured()) {
     try {
       const fromKv = await kvGet<SiteContent>(KV_CONTENT_KEY);
-      if (fromKv) return fromKv;
+      if (fromKv) content = fromKv;
     } catch {
       // fallback ke file lokal / seed
     }
   }
-  try {
-    const raw = await fs.readFile(dataPath, "utf-8");
-    return JSON.parse(raw) as SiteContent;
-  } catch {
-    return seed as unknown as SiteContent;
+  if (!content) {
+    try {
+      const raw = await fs.readFile(dataPath, "utf-8");
+      content = JSON.parse(raw) as SiteContent;
+    } catch {
+      content = seed as unknown as SiteContent;
+    }
   }
+  if (!Array.isArray(content.services)) {
+    content = { ...content, services: (seed as unknown as SiteContent).services || [] };
+  }
+  return content;
 }
 
 export async function saveContent(content: SiteContent): Promise<void> {
