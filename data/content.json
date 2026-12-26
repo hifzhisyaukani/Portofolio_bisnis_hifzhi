@@ -11,8 +11,8 @@
     "github": "https://github.com/",
     "linkedin": "https://www.linkedin.com/",
     "instagram": "https://www.instagram.com/",
-    "heroImage": "/assets/images/foto hifzhi.jpg",
-    "aboutImage": "/assets/images/foto formal.jpg",
+    "heroImage": "/assets/images/foto-hifzhi.jpg",
+    "aboutImage": "/assets/images/foto-formal.jpg",
     "cvUrl": "#"
   },
   "skills": [
@@ -285,3 +285,4 @@
     }
   ]
 }
+
