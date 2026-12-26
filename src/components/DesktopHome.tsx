@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -276,13 +276,11 @@ export function DesktopHome({
       {/* Potret besar hitam-putih / sketsa memudar ke background (gaya bychudy.com) */}
       <div className="desktop-portrait-bg pointer-events-none fixed inset-0 flex items-end justify-center overflow-hidden bg-[#f5f5f5] transition-colors duration-300">
         <div className="desktop-portrait-wrap relative h-[96vh] w-[96vw] max-w-[920px] sm:h-[100vh]">
-          <Image unoptimized
-            src={img(profile.heroImage)}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={img((() => { const h = profile.heroImage || ""; if (!h || h.includes("foto Hifzhi") || h.includes("foto hifzhi.") || h.includes("foto%20Hifzhi") || h.includes("foto%20hifzhi.")) return "/assets/images/foto-hifzhi.jpg"; return h; })())}
             alt={profile.name}
-            fill
-            priority
-            className="desktop-bg object-cover object-top"
-            sizes="(max-width: 768px) 96vw, 920px"
+            className="desktop-bg absolute inset-0 h-full w-full object-cover object-top"
           />
           <div className="desktop-sketch-grain pointer-events-none absolute inset-0" />
         </div>
@@ -425,11 +423,11 @@ export function DesktopHome({
             className="fixed inset-0 z-[110] flex items-center justify-center bg-black/20 p-4 backdrop-blur-[2px]"
             onClick={closeAll}
           >
-            <WindowChrome title={`Tentang â€” ${profile.name}`} onClose={closeAll} wide isNight={isNight}>
+            <WindowChrome title={`Tentang ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â ${profile.name}`} onClose={closeAll} wide isNight={isNight}>
               <div className="grid gap-6 sm:grid-cols-[170px_1fr]">
                 <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-[#eee]">
                   <Image unoptimized
-                    src={img(profile.aboutImage || profile.heroImage)}
+                    src={img((() => { const pick = (v: string, fallback: string) => { if (!v) return fallback; if (v.includes("foto Hifzhi") || v.includes("foto hifzhi.") || v.includes("foto formal.") || v.includes("foto%20Hifzhi") || v.includes("foto%20hifzhi.") || v.includes("foto%20formal.")) return fallback; return v; }; const about = pick(profile.aboutImage || "", "/assets/images/foto-formal.jpg"); return about || pick(profile.heroImage || "", "/assets/images/foto-hifzhi.jpg"); })())}
                     alt={profile.name}
                     fill
                     className="object-cover"
@@ -523,7 +521,7 @@ export function DesktopHome({
                         {p.title}
                       </p>
                       <p className="mt-1 text-[11px] text-[#777]">
-                        {p.tags.join(" Â· ")}
+                        {p.tags.join(" Ãƒâ€šÃ‚Â· ")}
                       </p>
                     </div>
                   </button>
@@ -776,8 +774,8 @@ export function DesktopHome({
               isNight={isNight}
             >
               <p className="mb-3 text-[11px] font-bold tracking-[0.12em] text-[#e85d4a] uppercase">
-                {selectedCert.issuer} Â· {selectedCert.category}
-                {selectedCert.date ? ` Â· ${selectedCert.date}` : ""}
+                {selectedCert.issuer} Ãƒâ€šÃ‚Â· {selectedCert.category}
+                {selectedCert.date ? ` Ãƒâ€šÃ‚Â· ${selectedCert.date}` : ""}
               </p>
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-white">
                 <Image unoptimized
